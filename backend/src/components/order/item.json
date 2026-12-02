@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_order_items",
+  "info": {
+    "displayName": "Ítem de orden",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product"
+    },
+    "productName": {
+      "type": "string",
+      "required": true
+    },
+    "unitPrice": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "discountPercent": {
+      "type": "integer",
+      "required": true,
+      "min": 0,
+      "max": 90,
+      "default": 0
+    },
+    "finalUnitPrice": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "subtotal": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    }
+  }
+}

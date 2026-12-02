@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Orden",
+    "description": "Órdenes de compra"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "unique": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["confirmada", "en_preparacion", "enviada", "entregada", "cancelada"],
+      "default": "confirmada",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "order.item"
+    },
+    "itemsCount": {
+      "type": "integer",
+      "min": 0
+    },
+    "subtotal": {
+      "type": "decimal",
+      "min": 0
+    },
+    "discountTotal": {
+      "type": "decimal",
+      "min": 0
+    },
+    "total": {
+      "type": "decimal",
+      "min": 0
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

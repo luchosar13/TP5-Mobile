@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+# Strapi
+backend/.tmp/
+backend/build/
+backend/dist/
+backend/.cache/
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+# Expo
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+*.log
+.DS_Store
